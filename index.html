@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Attendance Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      width: 400px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    #message {
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Attendance Form</h2>
+
+  <form id="attendanceForm">
+    <input type="text" id="employee_name" placeholder="Employee Name" required>
+
+    <input type="text" id="contact_number" placeholder="Contact Number"
+           maxlength="10" pattern="[0-9]{10}" required>
+
+    <input type="email" id="email_id" placeholder="Email ID" required>
+
+    <input type="date" id="work_date" required>
+
+    <input type="text" id="center_name" placeholder="Center Name" required>
+
+    <select id="shifts" required>
+      <option value="">Select Shifts</option>
+      <option value="1">1 Shift</option>
+      <option value="2">2 Shifts</option>
+      <option value="3">3 Shifts</option>
+    </select>
+
+    <input type="number" id="mock_test" placeholder="Mock Test Count" min="0" required>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <div id="message"></div>
+</div>
+
+<script>
+document.getElementById("attendanceForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const contact = document.getElementById("contact_number").value;
+
+  if (!/^[0-9]{10}$/.test(contact)) {
+    document.getElementById("message").innerText = "Enter valid 10-digit contact number!";
+    return;
+  }
+
+  const data = {
+    employee_name: document.getElementById("employee_name").value,
+    contact_number: contact,
+    email_id: document.getElementById("email_id").value,
+    work_date: document.getElementById("work_date").value,
+    center_name: document.getElementById("center_name").value,
+    shifts: document.getElementById("shifts").value,
+    mock_test: document.getElementById("mock_test").value
+  };
+
+  document.getElementById("message").innerText = "Submitting...";
+
+  fetch("https://script.google.com/macros/s/AKfycbzvN-kFByQ4DJrWACJtFjnGWXTRWwJsHqJ_KpQRaxspwETXgsUzTFcW_HeFXNE0Rmhz/exec", {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(data)
+  })
+  .then(() => {
+    document.getElementById("message").innerText = "Submitted! Check sheet.";
+    document.getElementById("attendanceForm").reset();
+  })
+  .catch(() => {
+    document.getElementById("message").innerText = "Submission failed!";
+  });
+});
+</script>
+
+</body>
+</html>
